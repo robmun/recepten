@@ -1,8 +1,7 @@
 {
-  "version": "26.12.4",
+  "version": "26.12.5",
   "datum": "2026-12-20",
   "notities": [
-    "Slowcooker-filter: zet iemand in het gezin “slowcooker” in zijn notitie, dan ziet iedereen dat recept onder het filter",
-    "Ook spelfouten als “slowcoker” of “slowcokking” tellen nu mee"
+    "Vegetarisch en Slowcooker staan nu achteraan bij de filters"
   ]
 }
