@@ -1,8 +1,8 @@
 {
-  "version": "26.12.3",
+  "version": "26.12.4",
   "datum": "2026-12-20",
   "notities": [
-    "Nieuw filter: Slowcooker. Je vindt het naast Vegetarisch bij de filters",
-    "Staat de slowcooker niet in het recept? Schrijf “slowcooker” in je notitie, dan komt het er voor jou bij"
+    "Slowcooker-filter: zet iemand in het gezin “slowcooker” in zijn notitie, dan ziet iedereen dat recept onder het filter",
+    "Ook spelfouten als “slowcoker” of “slowcokking” tellen nu mee"
   ]
 }
