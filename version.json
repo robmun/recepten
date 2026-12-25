@@ -1,9 +1,7 @@
 {
-  "version": "26.12.7",
+  "version": "26.12.8",
   "datum": "2026-12-25",
   "notities": [
-    "Samen één boodschappenlijst: tik bij Boodschappen op “Lijst delen met…” en vink aan met wie",
-    "Wat iemand toevoegt, afvinkt of weghaalt, zien de anderen meteen. Je volgorde in de winkel blijft van jou",
-    "De oude knop “Deel lijst” heet nu “Als tekst delen”"
+    "Een naam die de beheerder verandert, staat nu ook meteen goed bij wie lang niet heeft ingelogd"
   ]
 }
