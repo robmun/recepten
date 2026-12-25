@@ -1,8 +1,9 @@
 {
-  "version": "26.12.6",
-  "datum": "2026-12-20",
+  "version": "26.12.7",
+  "datum": "2026-12-25",
   "notities": [
-    "Zoeken binnen de bronnen: typ bijvoorbeeld “instagram” en je ziet alleen die bronnen",
-    "Met een zoekwoord zetten Deze aan / Deze uit alleen de gevonden bronnen aan of uit"
+    "Samen één boodschappenlijst: tik bij Boodschappen op “Lijst delen met…” en vink aan met wie",
+    "Wat iemand toevoegt, afvinkt of weghaalt, zien de anderen meteen. Je volgorde in de winkel blijft van jou",
+    "De oude knop “Deel lijst” heet nu “Als tekst delen”"
   ]
 }

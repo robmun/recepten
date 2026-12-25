@@ -29,8 +29,13 @@ window.__FAKE_FB={
         if(j!==lastDoc){lastDoc=j;next(snap(q.id,r))}}catch(e){err&&err(e)}
         if(!stop)setTimeout(tick2,200)};tick2();return()=>{stop=true}}
     
+    let laatst=new Map();
     const tick=async()=>{if(stop)return;try{const r=await be("query",{path:q.path,w:q.w,since,uid:cur&&cur.uid});
-      if(r.rows.length||first){first=false;since=r.max;next({docChanges:()=>r.rows.map(x=>({type:"modified",doc:snap(x.id,{exists:true,data:x.data})}))})}}catch(e){err&&err(e)}
+      if(r.full){const nu=new Map(r.rows.map(x=>[x.id,JSON.stringify(x.data)]));const ch=[];
+        for(const x of r.rows)if(laatst.get(x.id)!==nu.get(x.id))ch.push({type:laatst.has(x.id)?"modified":"added",doc:snap(x.id,{exists:true,data:x.data})});
+        for(const [id] of laatst)if(!nu.has(id))ch.push({type:"removed",doc:snap(id,{exists:true,data:{}})});
+        laatst=nu;if(ch.length||first){first=false;next({docChanges:()=>ch})}}
+      else if(r.rows.length||first){first=false;since=r.max;next({docChanges:()=>r.rows.map(x=>({type:"modified",doc:snap(x.id,{exists:true,data:x.data})}))})}}catch(e){err&&err(e)}
       if(!stop)setTimeout(tick,250)};tick();return()=>{stop=true}}
 };
 })();

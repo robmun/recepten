@@ -64,6 +64,20 @@ service cloud.firestore {
       allow delete: if beheerder();
     }
 
+    // Samen één boodschappenlijst: alleen wie in "leden" staat mag hem lezen en wijzigen.
+    // Wie meedoet mag anderen toevoegen en zichzelf eraf halen. Verwijderen hoeft niet:
+    // een lijst zonder leden kan niemand meer zien.
+    match /lijsten/{id} {
+      allow read: if lid() && request.auth.uid in resource.data.leden;
+      allow create: if lid() && request.resource.data.leden is list
+        && request.auth.uid in request.resource.data.leden
+        && request.resource.data.leden.size() <= 20
+        && request.resource.data.eigenaar == request.auth.uid;
+      allow update: if lid() && request.auth.uid in resource.data.leden
+        && request.resource.data.leden is list
+        && request.resource.data.leden.size() <= 20;
+    }
+
     // Gezinsleden en hun gekoppelde toestel
     match /users/{uid} {
       allow get: if lid() && (request.auth.uid == uid || beheerder());

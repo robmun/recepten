@@ -20,6 +20,11 @@ module.exports=function(){
       if(!old)return "permission-denied";
       const keys=Object.keys(newData).filter(k=>JSON.stringify(newData[k])!==JSON.stringify(old[k]));
       return keys.every(k=>k===uid)?null:"permission-denied"}
+    if(p[0]==="lijsten"){ // zoals match /lijsten/{id}
+      if(op==="read")return old===undefined||((old||{}).leden||[]).includes(uid)?null:"permission-denied";
+      const leden=newData&&newData.leden;if(!Array.isArray(leden)||leden.length>20)return "permission-denied";
+      if(!old)return leden.includes(uid)&&newData.eigenaar===uid?null:"permission-denied";
+      return (old.leden||[]).includes(uid)?null:"permission-denied"}
     if(p[0]==="users"){
       if(p.length===2){const own=p[1]===uid;
         if(op==="read")return own||uid===ADMIN?null:"permission-denied";
@@ -42,13 +47,17 @@ module.exports=function(){
   }
   const api={
     signIn:({email,pw})=>{const u=users[code(email)];if(!u||u.pw!==pw)return{__err:"auth/invalid-credential"};return{uid:u.uid}},
-    get:({path,uid})=>{const e=check("read",path,uid);if(e)return{__err:e};const d=docs.get(path);return{exists:!!d,data:d&&d.data}},
+    get:({path,uid})=>{const e=check("read",path,uid,undefined,path.startsWith("lijsten/")?((docs.get(path)||{}).data||null):undefined);if(e)return{__err:e};const d=docs.get(path);return{exists:!!d,data:d&&d.data}},
     list:({path,w,uid})=>{const e=check(path==="users"?"list":"read",path+"/x",uid);if(e)return{__err:e};const n=path.split("/").length+1;return[...docs].filter(([k,v])=>k.startsWith(path+"/")&&k.split("/").length===n&&(!w||w.op!=="=="||v.data[w.f]===w.v)).map(([k,v])=>({id:k.split("/").pop(),data:v.data}))},
     del:({path,uid})=>{if(uid!==ADMIN)return{__err:"permission-denied"};docs.delete(path);return{ok:1}},
     set:({path,data,merge,uid})=>write(path,data,merge,uid,false),
     update:({path,data,uid})=>write(path,data,true,uid,true),
     batch:({ops,uid})=>{for(const o of ops){const r=write(o.path,o.data,o.merge,uid,false);if(r.__err)return r}return{ok:1}},
-    query:({path,w,since,uid})=>{const e=check("read",path+"/x",uid);if(e)return{__err:e};const n=path.split("/").length+1;let max=since;
+    query:({path,w,since,uid})=>{
+      if(w&&w.op==="array-contains"){ // volledige uitslag; de pagina rekent zelf uit wat er wegviel
+        const n=path.split("/").length+1;
+        return{full:true,rows:[...docs].filter(([k,v])=>k.startsWith(path+"/")&&k.split("/").length===n&&(v.data[w.f]||[]).includes(w.v)).map(([k,v])=>({id:k.split("/").pop(),data:v.data}))}}
+      const e=check("read",path+"/x",uid);if(e)return{__err:e};const n=path.split("/").length+1;let max=since;
       const rows=[...docs].filter(([k,v])=>k.startsWith(path+"/")&&k.split("/").length===n&&v.ver>since&&(!w||((v.data[w.f]||{}).__ts||0)>(w.v.__ts||0)))
         .map(([k,v])=>{if(v.ver>max)max=v.ver;return{id:k.split("/").pop(),data:v.data}});return{rows,max}},
   };
